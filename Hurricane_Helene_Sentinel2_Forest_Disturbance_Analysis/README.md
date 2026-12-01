@@ -30,17 +30,21 @@ Users must have an authorized Earth Engine account and access to the research as
 | NC OneMap | Online aerial imagery used for visual comparison. |
 | NOAA aerial imagery | Optional input for aerial validation in Notebook 07. |
 
-### NOAA Aerial Imagery
+### NOAA Aerial Imagery 
 
-The following file is required for the Point 2 aerial validation in `07_noaa_aerial_validation.ipynb`:
+The NOAA aerial imagery file is required for `07_noaa_aerial_validation.ipynb`.
 
-- Filename: `20241007aC0821200w360130n.tif`
-- Acquisition date: October 7, 2024
-- Source: https://storms.ngs.noaa.gov/
+**Download Instructions:**
 
-Due to its large size, the TIFF is not included in this repository. Download the corresponding file and place it in the notebook's working directory.
+1. Open the [NOAA Hurricane Helene – October 7, 2024 RGB Imagery Archive](https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241007a_RGB/).
+2. Search for the exact filename using `Ctrl + F`:
+   `20241007aC0821200w360130n.tif`
+3. Download the TIFF file.
+4. Place the file in the notebook's working directory (`/content/` if using Google Colab).
+5. Run Notebook 07 after completing Notebook 05.
 
-This file is not required for disturbance label generation or model training.
+Due to its large size, this file is not included in the GitHub repository. It is only required for aerial validation and is not needed for model training.
+
 
 ## 3. Notebook Execution Order
 
