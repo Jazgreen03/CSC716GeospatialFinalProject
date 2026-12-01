@@ -9,6 +9,11 @@ Install the required Python libraries:
 ```python
 %pip install -r requirements.txt
 ```
+OR
+
+```bash
+python -m pip install -r requirements.txt
+```
 
 Authenticate and initialize Google Earth Engine:
 ```python
