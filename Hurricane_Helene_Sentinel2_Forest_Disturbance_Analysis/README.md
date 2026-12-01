@@ -36,7 +36,7 @@ The NOAA aerial imagery file is required for `07_noaa_aerial_validation.ipynb`.
 
 **Download Instructions:**
 
-1. Open the [NOAA Hurricane Helene – October 7, 2024 RGB Imagery Archive](https://noaa-eri-pds.s3.amazonaws.com/2024_Hurricane_Helene/20241007a_RGB/).
+1. Open the [NOAA Hurricane Helene October 7, 2024 Imagery Archive](https://noaa-eri-pds.s3.amazonaws.com/index.html#2024_Hurricane_Helene/20241007a_RGB/).
 2. Scroll and find link saying: 20241007a_RGB and then search for the exact filename using `Ctrl + F`:
    `20241007aC0821200w360130n.tif`
 3. Download the TIFF file.
