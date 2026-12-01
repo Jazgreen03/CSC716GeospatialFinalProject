@@ -1,0 +1,17 @@
+earthengine-api
+geemap
+geopandas
+pandas
+numpy
+matplotlib
+rasterio
+shapely
+pyproj
+requests
+arcgis2geojson
+ipyleaflet
+ipywidgets
+Pillow
+scikit-learn
+geedim
+ipython
