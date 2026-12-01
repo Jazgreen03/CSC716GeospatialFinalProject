@@ -11,14 +11,43 @@ Install the required Python libraries:
 ```
 
 Authenticate and initialize Google Earth Engine:
-
 ```python
 import ee
 ee.Authenticate()
 ee.Initialize(project="geospatialfinalproject")
 ```
+## Google Earth Engine Access
 
-Users must have an authorized Earth Engine account and access to the research assets or update the project ID and asset references to their own project.
+The research assets are stored in the following Google Earth Engine project:
+
+- Project ID: `geospatialfinalproject`
+- Asset folder: `Hurricane_Helene_BA`
+- Asset path: `projects/geospatialfinalproject/assets/Hurricane_Helene_BA/`
+
+### Access Permissions
+
+Access has been granted to the following NC State accounts:
+
+- rrvatsav@ncsu.edu
+- rjain29@ncsu.edu
+- kpaudel@ncsu.edu
+
+### Access Instructions
+
+1. Open the notebooks in the desired coding space.
+2. Install the required Python libraries.
+3. Run the existing Google Earth Engine authentication and initialization cells.
+4. Authenticate using your authorized NC State email address.
+5. Run the notebooks in the specified execution order.
+
+No changes to the existing project ID or asset input paths are required.
+
+Existing Earth Engine assets can be reused. Skip asset-creation
+export cells if the assets already exist, as additional write
+permissions are required to regenerate them.
+
+Public sharing is restricted by organizational policies.
+Additional users may request access from the repository owner.
 
 ## 2. Required Inputs
 
