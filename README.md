@@ -70,7 +70,7 @@ The notebook includes:
 #### `sentinel2_earthimg_analysis.ipynb`
 
 Contains the extended geospatial analysis and preparation of forest 
-disturbance data for deep learning.
+disturbance data for deep learning (Broken up in `01_Study_Area_and_Exploratory_Analysis')
 
 The notebook includes:
 
