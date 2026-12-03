@@ -153,7 +153,7 @@ Run `ee.Authenticate()` once per machine, then run the cells from top to bottom.
 
 ---
 
-## Suggested citation of the data
+## Citation of the data
 - **GEDI L2A V002:** Dubayah, R. et al. (2021). *GEDI L2A Elevation and Height Metrics Data Global Footprint Level V002.* NASA LP DAAC. doi:10.5067/GEDI/GEDI02_A.002
 - **Sentinel-2:** ESA Copernicus, accessed through Google Earth Engine.
 - **NC OneMap orthoimagery:** NC Center for Geographic Information and Analysis.
