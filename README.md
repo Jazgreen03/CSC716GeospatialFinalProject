@@ -81,9 +81,6 @@ Rishabh Jain — rjain29@ncsu.edu
 Ranga Vatsavai — rrvatsav@ncsu.edu
 
 Authenticate using the NC State Google account that was granted access above and run the existing Earth Engine initialization cells. No changes to the project IDs or asset paths are required.
-```
-
-Update local file paths and Google Earth Engine project information as necessary.
 
 ### 2. Study Area and Sentinel-2 Preprocessing
 
