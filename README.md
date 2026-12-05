@@ -120,7 +120,22 @@ To evaluate the provided pretrained model:
 4. Run **Held-out evaluation and seasonal diagnostics**, skipping training history plots.
 5. Run **Analysis and Visualizations**.
 
-The pretrained model and normalization file are included in the main repository.
+**Note:** The pretrained model and normalization files are provided
+in the repository. To evaluate the model without retraining, run
+the setup, data preparation, and normalization cells. Skip the
+model training and training-history plotting cells, then continue
+with the evaluation, seasonal diagnostics, model comparison,
+and visualizations.
+
+**Note:** If you wish to skip recalculating the normalization
+statistics and retraining the model, the saved normalization
+and pretrained model files are provided in the repository.
+Once these files are loaded and the required setup cells are
+executed, you can proceed directly to the evaluation and
+visualization sections. Skip the training-history plots.
+
+The original training plots can be viewed in the saved notebook
+outputs. No modifications to the existing code are required.
 
 To retrain the model, run all cells in order.
 
