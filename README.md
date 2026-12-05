@@ -76,9 +76,9 @@ pip install -r Hurricane_Helene_Sentinel2_Forest_Disturbance/requirements.txt
 ### Google Earth Engine Authentication
 
 Access to the required Google Earth Engine projects and assets has been granted to the authorized project reviewers.
-Kabita Paudel — kpaudel@ncsu.edu
-Rishabh Jain — rjain29@ncsu.edu
-Ranga Vatsavai — rrvatsav@ncsu.edu
+- Kabita Paudel — kpaudel@ncsu.edu
+- Rishabh Jain — rjain29@ncsu.edu
+- Ranga Vatsavai — rrvatsav@ncsu.edu
 
 Authenticate using the NC State Google account that was granted access above and run the existing Earth Engine initialization cells. No changes to the project IDs or asset paths are required.
 
