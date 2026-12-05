@@ -62,15 +62,15 @@ The 24-band notebook (`02_attention_unet_24band.ipynb`) needs 12 bands that are 
 
 | Bands | Earth Engine asset | Owner |
 |---|---|---|
-| `elevation`, `slope`, `aspect_sin`, `aspect_cos` (SRTM terrain) | `projects/gediexploration/assets/helene_topo_sar_inputs` | Kabita Paudel (kpaudel@ncsu.edu) |
-| `pre_VV`, `pre_VH`, `post_VV`, `post_VH`, `dVV`, `dVH` (Sentinel-1) | `projects/gediexploration/assets/helene_topo_sar_inputs` | Kabita Paudel (kpaudel@ncsu.edu) |
+| `elevation`, `slope`, `aspect_sin`, `aspect_cos` (SRTM terrain) | `projects/gediexploration/assets/helene_topo_sar_inputs` | Kabita Paudel  |
+| `pre_VV`, `pre_VH`, `post_VV`, `post_VH`, `dVV`, `dVH` (Sentinel-1) | `projects/gediexploration/assets/helene_topo_sar_inputs` | Kabita Paudel |
 | `typical_NDVI_change`, `typical_NBR_change` (2020–2022 fall history) | `projects/geospatialfinalproject/assets/Hurricane_Helene_BA/helene_fall_history_2020_2022` | Jazmin Green |
 
 The terrain and Sentinel-1 asset lives in Kabita's GEDI Cloud project (`gediexploration`), not in the main project, so you need read access to both.
 
 **How to get access**
 
-1. Email kpaudel@ncsu.edu with the Google account you use for Earth Engine. That account will be added as a reader on `helene_topo_sar_inputs`. Rishabh Jain (rjain29@ncsu.edu) and Ranga Vatsavai (rrvatsav@ncsu.edu) already have access.
+1. Rishabh Jain (rjain29@ncsu.edu) and Ranga Vatsavai (rrvatsav@ncsu.edu) already have access.
 2. Authenticate once:
    ```python
    import ee
