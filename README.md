@@ -2,30 +2,20 @@
 
 ## Project Overview
 
-This project investigates forest disturbance following Hurricane Helene 
-in September 2024 across western North Carolina using remote sensing, 
-geospatial analysis, and deep learning.
+This project investigates forest disturbance following Hurricane Helene in September 2024 across western North Carolina using remote sensing, geospatial analysis, and deep learning.
 
-The research integrates Sentinel-2 optical imagery, Sentinel-1 Synthetic 
-Aperture Radar (SAR), terrain variables, historical seasonal vegetation 
-changes, GEDI LiDAR observations, and NC OneMap aerial imagery to map 
-and assess potential forest disturbance.
+The research integrates Sentinel-2 optical imagery, Sentinel-1 Synthetic Aperture Radar (SAR), terrain variables, historical seasonal vegetation changes, GEDI LiDAR observations, and NC OneMap aerial imagery.
 
-Two Attention U-Net configurations are developed to investigate different 
-combinations of environmental input features for binary forest disturbance 
-segmentation.
+Two Attention U-Net configurations are developed for binary forest disturbance segmentation.
 
 ## Project Objectives
 
-- Define the geographic study area across western North Carolina.
 - Acquire and preprocess pre- and post-hurricane satellite imagery.
 - Analyze vegetation changes using spectral vegetation indices.
 - Develop threshold-derived forest disturbance labels.
 - Investigate historical seasonal vegetation changes.
-- Develop 15-band and 24-band Attention U-Net segmentation models.
-- Examine the spatial relationship between predicted disturbance, 
-  terrain, and radar backscatter.
-- Assess potential forest disturbance using GEDI and aerial imagery.
+- Develop 15-band and 24-band Attention U-Net models.
+- Assess potential forest disturbance using terrain, radar, GEDI, and aerial imagery.
 - Generate a regional forest disturbance map.
 
 ## Repository Structure
@@ -34,159 +24,180 @@ segmentation.
 
 | Folder | Description |
 |---|---|
-| `01_Study_Area_and_Exploratory_Analysis/` | Initial study area development, exploratory satellite imagery analysis, vegetation change analysis, and disturbance threshold development. |
-| `All_Imagery_Collection/` | Collection of imagery, maps, and visualizations associated with the forest disturbance analysis. |
-| `GEDI_Validation/` | GEDI LiDAR data processing and analysis of pre- and post-hurricane forest canopy height changes. |
-| `Hurricane_Helene_Sentinel2_Forest_Disturbance/` | Organized Sentinel-2 preprocessing, vegetation change analysis, forest disturbance label generation, seasonal analysis, and geospatial data preparation workflow. |
+| `01_Study_Area_and_Exploratory_Analysis/` | Initial study area development and exploratory analysis. |
+| `All_Imagery_Collection/` | Imagery, maps, and visualizations associated with the project. |
+| `GEDI_Validation/` | GEDI canopy height analysis, terrain preparation, and Sentinel-1 radar processing. |
+| `Hurricane_Helene_Sentinel2_Forest_Disturbance/` | Organized preprocessing notebooks for Sentinel-2 imagery, vegetation change analysis, disturbance label generation, seasonal analysis, and training data preparation. |
+| `sample_helene_patches/` | Representative `.npz` files from the generated patch dataset. |
 
 ### Jupyter Notebooks
 
-#### `00_study_area_boundary_creation.ipynb`
+| Notebook | Description |
+|---|---|
+| `00_study_area_boundary_creation.ipynb` | Creates and exports the western North Carolina study area boundary. |
+| `sentinel2_data_analysis.ipynb` | Original Sentinel-2 imagery acquisition, preprocessing, and exploratory analysis. |
+| `sentinel2_earthimg_analysis.ipynb` | Original extended vegetation change analysis, threshold development, seasonal filtering, aerial imagery comparisons, and data exports. |
+| `helene_patch_generation.ipynb` | Generates imagery patches for model training, validation, and testing. |
+| `01_attention_unet_15band.ipynb` | Implements, trains, and evaluates the 15-band optical Attention U-Net. |
+| `02_attention_unet_24band (1).ipynb` | Implements, trains, and evaluates the 24-band multimodal Attention U-Net and includes additional spatial analysis and visualizations. |
 
-Defines and creates the western North Carolina study area boundary.
+### Saved Models and Normalization Files
 
-The notebook includes:
-
-- Geographic boundary preparation.
-- County selection and spatial processing.
-- Study area visualization.
-- Exporting the study area as a GeoJSON file.
-
-#### `sentinel2_data_analysis.ipynb`
-
-Contains the initial Sentinel-2 satellite data acquisition and 
-exploratory analysis.
-
-The notebook includes:
-
-- Google Earth Engine initialization.
-- Sentinel-2 surface reflectance imagery acquisition.
-- Satellite imagery availability analysis.
-- Cloud masking and imagery preprocessing.
-- Monthly satellite imagery composites.
-- Vegetation index calculations.
-- Temporal vegetation change analysis.
-
-#### `sentinel2_earthimg_analysis.ipynb`
-
-Contains the extended geospatial analysis and preparation of forest 
-disturbance data for deep learning (Broken up in `01_Study_Area_and_Exploratory_Analysis')
-
-The notebook includes:
-
-- Pre- and post-hurricane Sentinel-2 imagery comparisons.
-- NDVI, NDMI, and NBR change calculations.
-- Forest mask generation using ESA WorldCover.
-- Vegetation change threshold development.
-- NC OneMap aerial imagery acquisition and visual comparisons.
-- Threshold-derived forest disturbance label generation.
-- Historical seasonal vegetation change analysis.
-- Seasonal disturbance filtering.
-- Geospatial raster preparation and exports.
-- Preparation of imagery and labels for model training.
-
-#### `01_attention_unet_15band.ipynb`
-
-Implements the 15-band optical Attention U-Net model for binary forest 
-disturbance segmentation.
-
-The model uses the following input features:
-
-| Input Category | Number of Bands |
-|---|---:|
-| Pre-hurricane Sentinel-2 surface reflectance | 6 |
-| Post-hurricane Sentinel-2 surface reflectance | 6 |
-| Vegetation index changes | 3 |
-| **Total** | **15** |
-
-The notebook includes:
-
-- Satellite imagery patch preparation.
-- Input feature selection.
-- Spatial training, validation, and testing partitions.
-- Data normalization.
-- Attention U-Net architecture.
-- Model training and evaluation.
-- Threshold-only baseline comparison.
-- Forest disturbance prediction visualization.
-
-#### `02_attention_unet_24band (1).ipynb`
-
-Implements the multimodal 24-band Attention U-Net model by integrating 
-optical satellite imagery with terrain, historical seasonal vegetation 
-changes, and radar backscatter.
-
-| Input Category | Number of Bands |
-|---|---:|
-| Pre-hurricane Sentinel-2 surface reflectance | 6 |
-| Post-hurricane Sentinel-2 surface reflectance | 6 |
-| Terrain features | 4 |
-| Historical seasonal vegetation changes | 2 |
-| Sentinel-1 radar features | 6 |
-| **Total** | **24** |
-
-The notebook includes:
-
-- Multimodal input feature preparation.
-- Spatial data alignment and normalization.
-- Attention U-Net model training.
-- Model evaluation and threshold-only baseline comparison.
-- Historical seasonal input sensitivity analysis.
-- Disturbance probability threshold analysis.
-- Terrain and forest disturbance spatial analysis.
-- Sentinel-1 radar backscatter comparisons.
-- Aerial imagery comparisons.
-- Forest disturbance prediction visualization.
+| File | Description |
+|---|---|
+| `helene_UNetAM_best_15band.keras` | Pretrained 15-band Attention U-Net model. |
+| `helene_UNetAM_best_21band_history.keras` | Pretrained 24-band Attention U-Net model, retaining its original checkpoint filename. |
+| `helene_normalization_15band.npz` | Normalization parameters for the 15-band model. |
+| `helene_normalization_24band_sar.npz` | Normalization parameters for the 24-band model. |
 
 ### Data and Geospatial Files
 
 | File | Description |
 |---|---|
-| `helene_patch_summary.csv` | Summary information associated with the imagery patches prepared for forest disturbance segmentation. |
-| `helene_unet_2024_full_study_area_10m.tif` | Georeferenced forest disturbance prediction raster covering the study area at a spatial resolution of 10 meters. |
-| `western_nc_helene.geojson` | Geographic boundary of the western North Carolina study area used for satellite imagery acquisition, spatial analysis, and mapping. |
+| `helene_patch_summary.csv` | Metadata and summary information for the generated imagery patches. |
+| `helene_unet_2024_full_study_area_10m.tif` | Regional forest disturbance prediction raster at 10-meter resolution. |
+| `western_nc_helene.geojson` | Geographic boundary of the western North Carolina study area. |
+
+## Patch Generation and Sample Data
+
+The `sample_helene_patches/` folder contains representative training, validation, and testing patches. The complete dataset can be regenerated by running `helene_patch_generation.ipynb`, which creates the `helene_patches/` directory required by both Attention U-Net notebooks.
+
+## How to Run
+
+### 1. Environment Setup
+
+Clone the repository and install the required dependencies.
+
+```bash
+pip install -r Hurricane_Helene_Sentinel2_Forest_Disturbance/requirements.txt
+```
+
+Authenticate Google Earth Engine using an authorized Google Cloud project.
+
+```python
+import ee
+
+ee.Authenticate()
+ee.Initialize(project="your-google-cloud-project")
+```
+
+Update local file paths and Google Earth Engine project information as necessary.
+
+### 2. Study Area and Sentinel-2 Preprocessing
+
+Open the `Hurricane_Helene_Sentinel2_Forest_Disturbance/` folder and follow its README instructions.
+
+Run the numbered notebooks in order to complete:
+
+1. Study area and satellite imagery preparation.
+2. Vegetation change analysis.
+3. Forest masking and disturbance threshold development.
+4. Historical seasonal vegetation analysis.
+5. Training data preparation and spatial partitioning.
+
+The original `sentinel2_data_analysis.ipynb` and `sentinel2_earthimg_analysis.ipynb` notebooks are retained for reference and do not need to be rerun if the organized preprocessing notebooks are completed.
+
+### 3. Terrain and Sentinel-1 Processing
+
+Terrain and Sentinel-1 radar input preparation is included in `02_attention_unet_24band (1).ipynb`.
+
+Run the **Prepare and check aligned inputs** section when executing the 24-band model notebook. Access to the required Google Earth Engine assets is necessary.
+
+
+### 4. Patch Generation
+
+1. Complete the training data preparation notebook in `Hurricane_Helene_Sentinel2_Forest_Disturbance/`.
+2. Make sure `helene_spatial_splits_mapped.csv` is available in the working directory.
+3. Run `helene_patch_generation.ipynb` in order.
+
+This generates the `helene_patches/` directory and `helene_patch_summary.csv`.
+
+### 5. Run the 15-Band Attention U-Net
+
+Open `01_attention_unet_15band.ipynb`.
+
+**Training from scratch:**
+
+Run all cells in order.
+
+**Using the pretrained model:**
+
+1. Run the imports and spatial split setup.
+2. Run the input band selection.
+3. Load the provided normalization parameters instead of recalculating them.
+
+```python
+with np.load("helene_normalization_15band.npz") as stats:
+    mean = stats["mean"]
+    std = stats["std"]
+```
+
+4. Run the patch-loading and dataset preparation cells.
+5. Skip model training and training history plots.
+6. Run **Agreement with threshold-derived test labels**.
+7. Run **Held-out example**.
+
+The evaluation section loads `helene_UNetAM_best_15band.keras`.
+
+### 6. Run the 24-Band Attention U-Net
+
+Open `02_attention_unet_24band (1).ipynb`.
+
+**Training from scratch:**
+
+Run all cells in order.
+
+**Using the pretrained model:**
+
+1. Run the imports, Earth Engine initialization, and spatial split setup.
+2. Run **Prepare and check aligned inputs**.
+3. Retain the band definitions and `read_inputs()` function.
+4. Load the provided normalization parameters instead of recalculating them.
+
+```python
+with np.load("helene_normalization_24band_sar.npz") as stats:
+    mean = stats["mean"]
+    std = stats["std"]
+```
+
+5. Run the dataset preparation cells.
+6. Skip **Train and inspect learning curves**.
+7. Run **Held-out evaluation and seasonal diagnostics**, excluding cells that require training history.
+8. Run the remaining analysis and visualization sections in order.
+
+The evaluation section loads `helene_UNetAM_best_21band_history.keras`.
+
+Both pretrained models and normalization files are required for direct model comparisons.
+
+### 7. GEDI and Aerial Imagery Validation
+
+Follow the README instructions in `GEDI_Validation/` to perform GEDI canopy height analysis.
+
+Run the aerial imagery comparison sections of the corresponding analysis notebooks.
+
+Existing imagery, maps, and visualizations are available in `All_Imagery_Collection/`.
 
 ## Data Sources
 
 | Data Source | Purpose |
 |---|---|
-| [Sentinel-2](https://dataspace.copernicus.eu/) | Optical surface reflectance imagery and vegetation change analysis. |
-| [Sentinel-1](https://dataspace.copernicus.eu/) | Radar backscatter and potential forest structural change analysis. |
-| [ESA WorldCover](https://esa-worldcover.org/) | Forest land cover identification and forest mask generation. |
-| [SRTM Digital Elevation Model](https://www.earthdata.nasa.gov/) | Elevation, slope, and slope direction information. |
+| [Sentinel-2](https://dataspace.copernicus.eu/) | Optical imagery and vegetation change analysis. |
+| [Sentinel-1](https://dataspace.copernicus.eu/) | Radar backscatter and structural change analysis. |
+| [ESA WorldCover](https://esa-worldcover.org/) | Forest mask generation. |
+| [SRTM Digital Elevation Model](https://www.earthdata.nasa.gov/) | Elevation, slope, and aspect. |
 | [GEDI LiDAR](https://gedi.umd.edu/) | Forest canopy height and structural change assessment. |
-| [NC OneMap](https://www.nconemap.gov/) | Pre- and post-hurricane aerial imagery for visual assessment. |
-| [Google Earth Engine](https://earthengine.google.com/) | Satellite imagery acquisition, geospatial processing, and data exports. |
+| [NC OneMap](https://www.nconemap.gov/) | Pre- and post-hurricane aerial imagery. |
+| [Google Earth Engine](https://earthengine.google.com/) | Geospatial processing and data exports. |
 
 ## Vegetation Indices
 
-The following vegetation indices are used to examine changes in forest 
-conditions before and after Hurricane Helene.
+| Index | Full Name |
+|---|---|
+| NDVI | Normalized Difference Vegetation Index |
+| NDMI | Normalized Difference Moisture Index |
+| NBR | Normalized Burn Ratio |
 
-| Index | Full Name | Purpose |
-|---|---|---|
-| NDVI | Normalized Difference Vegetation Index | Measures vegetation greenness. |
-| NDMI | Normalized Difference Moisture Index | Examines vegetation moisture conditions. |
-| NBR | Normalized Burn Ratio | Examines spectral changes associated with vegetation disturbance. |
-
-Historical September-to-October vegetation changes from 2020–2022 are 
-also used to provide seasonal context for the observed changes in 2024.
-
-## Research Workflow
-
-1. Study area boundary creation.
-2. Satellite imagery acquisition and preprocessing.
-3. Vegetation index calculation and change detection.
-4. Forest mask generation.
-5. Disturbance threshold development and aerial imagery inspection.
-6. Threshold-derived reference label generation.
-7. Historical seasonal vegetation analysis.
-8. Terrain and Sentinel-1 radar feature preparation.
-9. Spatial patch generation and dataset partitioning.
-10. Attention U-Net model development and training.
-11. Model evaluation and threshold-only baseline comparison.
-12. GEDI and aerial imagery assessment.
-13. Regional forest disturbance mapping.
+Historical September-to-October vegetation changes from 2020–2022 provide seasonal context for the observed changes in 2024.
 
 ## Technologies and Libraries
 
@@ -199,46 +210,19 @@ also used to provide seasonal context for the observed changes in 2024.
 - GeoPandas
 - Rasterio
 - Matplotlib
+- Seaborn
+- SciPy
 - Scikit-learn
 - Geemap
 - Shapely
 - PyProj
-
-## Getting Started
-
-Clone the repository and install the required Python libraries.
-
-```bash
-pip install earthengine-api geemap geopandas rasterio numpy pandas \
-matplotlib scikit-learn tensorflow shapely pyproj jupyter
-```
-
-Google Earth Engine authentication and an authorized Google Cloud 
-project are required for satellite imagery acquisition and processing.
-
-```python
-import ee
-
-ee.Authenticate()
-ee.Initialize(project="your-google-cloud-project")
-```
-
-Open the Jupyter notebooks to explore the individual stages of the 
-research workflow.
-
-Some notebooks require externally downloaded satellite imagery, 
-GeoTIFF files, model weights, or Google Earth Engine assets. Update 
-local file paths and Earth Engine project information as necessary 
-before executing the notebooks.
+- Earthaccess
 
 ## Research Notes
 
-The forest disturbance reference labels are generated using spectral 
-vegetation change thresholds. These labels represent potential forest 
-disturbance rather than independently verified hurricane damage.
+The forest disturbance reference labels are generated using spectral vegetation change thresholds. These labels represent potential forest disturbance rather than independently verified hurricane damage.
 
-GEDI LiDAR observations and NC OneMap aerial imagery are used as 
-supplementary sources of information for assessing forest disturbance.
+GEDI LiDAR observations and NC OneMap aerial imagery are used as supplementary sources for assessing forest disturbance.
 
 ## Authors
 
