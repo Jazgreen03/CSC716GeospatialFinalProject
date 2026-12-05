@@ -72,107 +72,61 @@ Clone the repository and install the required dependencies.
 pip install -r Hurricane_Helene_Sentinel2_Forest_Disturbance/requirements.txt
 ```
 
+Access to the required Google Earth Engine projects and assets has been granted to the following users:
 
-### Google Earth Engine Authentication
-
-Access to the required Google Earth Engine projects and assets has been granted to the authorized project reviewers.
 - Kabita Paudel — kpaudel@ncsu.edu
 - Rishabh Jain — rjain29@ncsu.edu
 - Ranga Vatsavai — rrvatsav@ncsu.edu
 
-Authenticate using the NC State Google account that was granted access above and run the existing Earth Engine initialization cells. No changes to the project IDs or asset paths are required.
+Authenticate using your authorized NC State account. The existing Earth Engine project IDs and asset paths can remain unchanged.
 
 ### 2. Study Area and Sentinel-2 Preprocessing
 
-Open the `Hurricane_Helene_Sentinel2_Forest_Disturbance/` folder and follow its README instructions.
+Open the `Hurricane_Helene_Sentinel2_Forest_Disturbance/` folder and follow its README instructions. Run the numbered notebooks in order.
 
-Run the numbered notebooks in order to complete:
+Asset creation and export cells can be skipped when using the existing shared Earth Engine assets.
 
-1. Study area and satellite imagery preparation.
-2. Vegetation change analysis.
-3. Forest masking and disturbance threshold development.
-4. Historical seasonal vegetation analysis.
-5. Training data preparation and spatial partitioning.
+### 3. Patch Generation
 
-The original `sentinel2_data_analysis.ipynb` and `sentinel2_earthimg_analysis.ipynb` notebooks are retained for reference and do not need to be rerun if the organized preprocessing notebooks are completed.
+Run `helene_patch_generation.ipynb` after completing the Sentinel-2 preprocessing workflow.
 
-### 3. Terrain and Sentinel-1 Processing
+This generates the `helene_patches/` directory and `helene_patch_summary.csv` required by the Attention U-Net notebooks.
 
-Terrain and Sentinel-1 radar input preparation is included in `02_attention_unet_24band (1).ipynb`.
-
-Run the **Prepare and check aligned inputs** section when executing the 24-band model notebook. Access to the required Google Earth Engine assets is necessary.
-
-
-### 4. Patch Generation
-
-1. Complete the training data preparation notebook in `Hurricane_Helene_Sentinel2_Forest_Disturbance/`.
-2. Make sure `helene_spatial_splits_mapped.csv` is available in the working directory.
-3. Run `helene_patch_generation.ipynb` in order.
-
-This generates the `helene_patches/` directory and `helene_patch_summary.csv`.
-
-### 5. Run the 15-Band Attention U-Net
+### 4. Run the 15-Band Attention U-Net
 
 Open `01_attention_unet_15band.ipynb`.
 
-**Training from scratch:**
+To evaluate the provided pretrained model:
 
-Run all cells in order.
+1. Run the imports.
+2. Run **Spatial splits and training normalization**.
+3. Skip **Train the 15-channel model**.
+4. Run **Agreement with threshold-derived test labels**.
+5. Run **Held-out example**.
 
-**Using the pretrained model:**
+The pretrained model and normalization file are included in the main repository.
 
-1. Run the imports and spatial split setup.
-2. Run the input band selection.
-3. Load the provided normalization parameters instead of recalculating them.
+To retrain the model, run all cells in order.
 
-```python
-with np.load("helene_normalization_15band.npz") as stats:
-    mean = stats["mean"]
-    std = stats["std"]
-```
-
-4. Run the patch-loading and dataset preparation cells.
-5. Skip model training and training history plots.
-6. Run **Agreement with threshold-derived test labels**.
-7. Run **Held-out example**.
-
-The evaluation section loads `helene_UNetAM_best_15band.keras`.
-
-### 6. Run the 24-Band Attention U-Net
+### 5. Run the 24-Band Attention U-Net
 
 Open `02_attention_unet_24band (1).ipynb`.
 
-**Training from scratch:**
-
-Run all cells in order.
-
-**Using the pretrained model:**
+To evaluate the provided pretrained model:
 
 1. Run the imports, Earth Engine initialization, and spatial split setup.
 2. Run **Prepare and check aligned inputs**.
-3. Retain the band definitions and `read_inputs()` function.
-4. Load the provided normalization parameters instead of recalculating them.
+3. Skip **Train and inspect learning curves**.
+4. Run **Held-out evaluation and seasonal diagnostics**, skipping training history plots.
+5. Run **Analysis and Visualizations**.
 
-```python
-with np.load("helene_normalization_24band_sar.npz") as stats:
-    mean = stats["mean"]
-    std = stats["std"]
-```
+The pretrained model and normalization file are included in the main repository.
 
-5. Run the dataset preparation cells.
-6. Skip **Train and inspect learning curves**.
-7. Run **Held-out evaluation and seasonal diagnostics**, excluding cells that require training history.
-8. Run the remaining analysis and visualization sections in order.
+To retrain the model, run all cells in order.
 
-The evaluation section loads `helene_UNetAM_best_21band_history.keras`.
+### 6. GEDI Validation
 
-Both pretrained models and normalization files are required for direct model comparisons.
-
-### 7. GEDI and Aerial Imagery Validation
-
-Follow the README instructions in `GEDI_Validation/` to perform GEDI canopy height analysis.
-
-Run the aerial imagery comparison sections of the corresponding analysis notebooks.
+Open the `GEDI_Validation/` folder and follow its README instructions.
 
 Existing imagery, maps, and visualizations are available in `All_Imagery_Collection/`.
 
