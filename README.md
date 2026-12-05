@@ -80,6 +80,37 @@ Access to the required Google Earth Engine projects and assets has been granted 
 
 Authenticate using your authorized NC State account. The existing Earth Engine project IDs and asset paths can remain unchanged.
 
+### Earth Engine assets and access (needed for the 24-band notebook)
+
+The 24-band notebook (`02_attention_unet_24band.ipynb`) needs 12 bands that are **not** stored in the `.npz` patches. It downloads them for each patch from these Earth Engine assets:
+
+| Bands | Earth Engine asset |
+|---|---|
+| `elevation`, `slope`, `aspect_sin`, `aspect_cos` (SRTM terrain) | `projects/gediexploration/assets/helene_topo_sar_inputs` |
+| `pre_VV`, `pre_VH`, `post_VV`, `post_VH`, `dVV`, `dVH` (Sentinel-1) | `projects/gediexploration/assets/helene_topo_sar_inputs` |
+| `typical_NDVI_change`, `typical_NBR_change` (2020–2022 fall history) | `projects/geospatialfinalproject/assets/Hurricane_Helene_BA/helene_fall_history_2020_2022` |
+
+The terrain and Sentinel-1 asset are in Kabita Paudel's GEDI Cloud project (`gediexploration`). It's set so anyone can read it, so you don't need to request access.
+
+**Setup**
+
+1. You need a Google account registered for Earth Engine and a Cloud project with the Earth Engine API turned on (https://code.earthengine.google.com/register).
+2. Authenticate once:
+   ```python
+   import ee
+   ee.Authenticate()
+   ```
+3. The notebook calls `ee.Initialize(project="geospatialfinalproject")`. If your account isn't a member of that project, change it to your own project ID: `ee.Initialize(project="your-project-id")`. Anyone can read the shared assets from any project.
+4. Check that you can read the asset:
+   ```python
+   print(ee.Image("projects/gediexploration/assets/helene_topo_sar_inputs").bandNames().getInfo())
+   ```
+   You should see `elevation, slope, aspect_sin, aspect_cos, pre_VV, pre_VH, post_VV, post_VH, dVV, dVH`.
+
+**Local cache:** the first run of the *Prepare and check aligned inputs* section saves each patch's extra bands to `helene_partner_terrain_patches/`, `helene_radar_patches/` and `helene_history_patches/`. Later runs read from these folders and skip Earth Engine for this step.
+
+Questions about the asset: Kabita Paudel (kpaudel@ncsu.edu).
+
 ### 2. Study Area and Sentinel-2 Preprocessing
 
 Open the `Hurricane_Helene_Sentinel2_Forest_Disturbance/` folder and follow its README instructions. Run the numbered notebooks in order.
