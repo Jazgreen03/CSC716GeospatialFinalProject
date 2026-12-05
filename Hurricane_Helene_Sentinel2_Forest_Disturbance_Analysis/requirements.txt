@@ -15,3 +15,7 @@ Pillow
 scikit-learn
 geedim
 ipython
+tensorflow
+seaborn
+scipy
+earthaccess
