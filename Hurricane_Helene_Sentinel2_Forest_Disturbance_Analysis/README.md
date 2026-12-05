@@ -54,6 +54,38 @@ permissions are required to regenerate them.
 Public sharing is restricted by organizational policies.
 Additional users may request access from the repository owner.
 
+
+
+### Earth Engine assets and access for terrain data and Sentinel 1- SAR data
+
+The 24-band notebook (`02_attention_unet_24band.ipynb`) needs 12 bands that are **not** stored in the `.npz` patches. It downloads them for each patch from these Earth Engine assets:
+
+| Bands | Earth Engine asset | Owner |
+|---|---|---|
+| `elevation`, `slope`, `aspect_sin`, `aspect_cos` (SRTM terrain) | `projects/gediexploration/assets/helene_topo_sar_inputs` | Kabita Paudel (kpaudel@ncsu.edu) |
+| `pre_VV`, `pre_VH`, `post_VV`, `post_VH`, `dVV`, `dVH` (Sentinel-1) | `projects/gediexploration/assets/helene_topo_sar_inputs` | Kabita Paudel (kpaudel@ncsu.edu) |
+| `typical_NDVI_change`, `typical_NBR_change` (2020–2022 fall history) | `projects/geospatialfinalproject/assets/Hurricane_Helene_BA/helene_fall_history_2020_2022` | Jazmin Green |
+
+The terrain and Sentinel-1 asset lives in Kabita's GEDI Cloud project (`gediexploration`), not in the main project, so you need read access to both.
+
+**How to get access**
+
+1. Email kpaudel@ncsu.edu with the Google account you use for Earth Engine. That account will be added as a reader on `helene_topo_sar_inputs`. Rishabh Jain (rjain29@ncsu.edu) and Ranga Vatsavai (rrvatsav@ncsu.edu) already have access.
+2. Authenticate once:
+   ```python
+   import ee
+   ee.Authenticate()
+   ```
+3. The notebook calls `ee.Initialize(project="geospatialfinalproject")`. If your account isn't a member of that Cloud project, change it to your own Earth Engine-enabled project, for example `ee.Initialize(project="your-project-id")`. Reading the shared assets works from any project.
+4. Check your access before running the notebook:
+   ```python
+   print(ee.Image("projects/gediexploration/assets/helene_topo_sar_inputs").bandNames().getInfo())
+   ```
+   You should see these 10 bands: `elevation, slope, aspect_sin, aspect_cos, pre_VV, pre_VH, post_VV, post_VH, dVV, dVH`. A "permission denied" or "not found" error means the asset hasn't been shared with your account yet.
+
+**Local cache:** the first run of the *Prepare and check aligned inputs* section downloads each patch's extra bands into `helene_partner_terrain_patches/`, `helene_radar_patches/` and `helene_history_patches/`. Later runs read from these folders and skip Earth Engine for this step.
+
+
 ## 2. Required Inputs
 
 | Input | Description |
